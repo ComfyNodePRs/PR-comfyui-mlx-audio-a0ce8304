@@ -1,0 +1,112 @@
+{
+  "id": "b6d9f1a0-7b21-4c9a-9e01-1a2b3c4d5e02",
+  "revision": 0,
+  "last_node_id": 4,
+  "last_link_id": 2,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "MLXMusicGenerate",
+      "pos": [120, 120],
+      "size": [480, 460],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [1, 2]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MLXMusicGenerate"
+      },
+      "widgets_values": [
+        "MiniMax Music 3 (8-bit MLX)",
+        "Cinematic electronic synthwave track with warm analog pads, punchy drums, deep bassline, 118 BPM, crisp modern mix",
+        "[instrumental]",
+        30.0,
+        30,
+        42,
+        "fixed",
+        true,
+        ""
+      ]
+    },
+    {
+      "id": 2,
+      "type": "PreviewAudio",
+      "pos": [660, 140],
+      "size": [360, 90],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 1
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "PreviewAudio"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 3,
+      "type": "SaveAudio",
+      "pos": [660, 280],
+      "size": [360, 110],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 2
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "SaveAudio"
+      },
+      "widgets_values": [
+        "audio/MLX_MiniMax_Music3"
+      ]
+    },
+    {
+      "id": 4,
+      "type": "MarkdownNote",
+      "pos": [660, 430],
+      "size": [360, 150],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "MiniMax Music 3 Tips",
+      "properties": {},
+      "widgets_values": [
+        "- Runs natively on Apple Metal via `mlx-audio` (44.1kHz stereo).\n- Use `[instrumental]` in `lyrics` for no vocals, or add `[Verse]` / `[Chorus]` sections for vocals.\n- Duration supports 5s to 360s."
+      ]
+    }
+  ],
+  "links": [
+    [1, 1, 0, 2, 0, "AUDIO"],
+    [2, 1, 0, 3, 0, "AUDIO"]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.9,
+      "offset": [40, 40]
+    }
+  },
+  "version": 0.4
+}
