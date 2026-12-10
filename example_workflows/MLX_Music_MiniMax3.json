@@ -82,17 +82,17 @@
     {
       "id": 4,
       "type": "MarkdownNote",
-      "pos": [660, 430],
-      "size": [360, 150],
+      "pos": [660, 420],
+      "size": [380, 230],
       "flags": {},
       "order": 3,
       "mode": 0,
       "inputs": [],
       "outputs": [],
-      "title": "MiniMax Music 3 Tips",
+      "title": "MiniMax Music 3 Best-Practice Guide",
       "properties": {},
       "widgets_values": [
-        "- Runs natively on Apple Metal via `mlx-audio` (44.1kHz stereo).\n- Use `[instrumental]` in `lyrics` for no vocals, or add `[Verse]` / `[Chorus]` sections for vocals.\n- Duration supports 5s to 360s."
+        "### MiniMax Music 3 (8-bit MLX, 44.1 kHz Stereo)\n- **Caption:** Specify genre, mood, instruments, vocal style, tempo (BPM), and mix feel.\n- **Lyrics:** Required — use `[instrumental]` for no vocals, or structure songs with `[Intro]`, `[Verse]`, `[Chorus]`, `[Bridge]`, `[Outro]`.\n- **Steps:** **25–30** for best audio fidelity (max 30); **12–16** for quick drafts.\n- **Duration:** `5s` to `360s` (start with `30s–60s` to iterate fast).\n- Keep `unload_after = true` to free ~14 GB Metal RAM after each track."
       ]
     }
   ],

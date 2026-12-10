@@ -118,17 +118,17 @@
     {
       "id": 5,
       "type": "MarkdownNote",
-      "pos": [80, 320],
-      "size": [320, 300],
+      "pos": [80, 310],
+      "size": [340, 440],
       "flags": {},
       "order": 4,
       "mode": 0,
       "inputs": [],
       "outputs": [],
-      "title": "Voice Model Guide",
+      "title": "Voice Model Best-Practice Guide",
       "properties": {},
       "widgets_values": [
-        "### Switch Models in the Dropdown\n- **Qwen3-TTS 1.7B Base (8-bit MLX)**: Best overall zero-shot voice clone. Connect `ref_audio` + paste transcript in `ref_text` for ICL mode.\n- **VoxCPM 2 (8-bit MLX, 48kHz)**: Native 48kHz studio quality. Supports cloning (`ref_audio` with or without `ref_text`) OR voice design via `instruct` without `ref_audio`.\n- **OmniVoice (Local MLX)**: Local 600+ language model (`models/omnivoice/k2-fsa--OmniVoice`). Supports cloning (`ref_audio`) or style `instruct`."
+        "### Best Practices by Model\n\n**1. Qwen3-TTS 1.7B Base (8-bit MLX, 24 kHz)**\n- **Voice Clone (best quality):** Connect a clean 3–10s `ref_audio` AND paste its exact transcript in `ref_text` (enables ICL mode).\n- **Settings:** `temperature` **0.7–0.9** (0.7 = steadier/closer to voice, 0.9 = more expressive). `steps`, `cfg`, and `instruct` are ignored (autoregressive model; uses official `top_k=50`, `rep_penalty=1.5` in ICL automatically).\n\n**2. VoxCPM 2 (8-bit MLX, 48 kHz studio)**\n- **Voice Clone:** Connect `ref_audio` alone (zero-transcript clone) OR add `ref_text` (continuation clone).\n- **Voice Design (no `ref_audio`):** Disconnect `ref_audio` and describe the voice in `instruct` (e.g. *\"warm deep narrator, calm pace\"*).\n- **Settings:** `steps = 0` uses default **10** (try **10–15** for max clarity), `cfg` **2.0** (don't go below 2.0). `temperature` is ignored.\n\n**3. OmniVoice (Local MLX, 24 kHz, 600+ langs)**\n- **Voice Clone:** Connect 3–10s `ref_audio` (+ optional `ref_text`) and set `language` (e.g. `en`, `es`, `ja`, or `auto`).\n- **Style Control:** Use `instruct` for tone/delivery.\n- **Settings:** `steps = 0` uses default **32** (`16–32` faster vs cleaner), `cfg` **2.0**. `temperature` is ignored.\n\n*Tip: Keep `unload_after = true` so Metal RAM is freed before running video/music nodes.*"
       ]
     }
   ],

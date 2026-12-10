@@ -21,6 +21,17 @@ Switchable dropdown for native Apple Metal TTS and zero-shot voice cloning:
 - Mixes any two ComfyUI `AUDIO` tracks (e.g., cloned voiceover + generated music, or two songs).
 - Independent dB gains (`gain_a_db`, `gain_b_db`), Track B start offset (`offset_b_seconds`), automatic resampling and mono-to-stereo matching, length/loop modes (`longest`, `match_a`, `shortest`, `loop_b_to_a`), and anti-clip peak normalization.
 
+## Best-Practice Settings by Model
+
+| Model | Output | Recommended Inputs | Key Settings | Ignored Settings |
+| --- | --- | --- | --- | --- |
+| **Qwen3-TTS 1.7B Base** | 24 kHz mono | Clean 3–10s `ref_audio` + exact `ref_text` (enables ICL mode) | `temperature`: `0.7–0.9` (`0.7` steadier, `0.9` more expressive); `language`: `auto` or explicit | `steps`, `cfg`, `instruct` (autoregressive; uses checkpoint defaults `top_k=50`, `rep_penalty=1.5` in ICL) |
+| **VoxCPM 2 (8-bit MLX)** | 48 kHz mono | `ref_audio` (clone), `ref_audio` + `ref_text` (continuation), or `instruct` with no `ref_audio` (voice design) | `steps`: `0` (auto = `10`, or `10–15` for max clarity); `cfg`: `2.0` (keep `>= 2.0`) | `temperature`, `language` |
+| **OmniVoice (Local MLX)** | 24 kHz mono | 3–10s `ref_audio` (+ optional `ref_text`) and/or `instruct` | `steps`: `0` (auto = `32`, or `16–32`); `cfg`: `2.0`; `language`: `auto` or code (`en`, `es`, `ja`, etc.) | `temperature` |
+| **MiniMax Music 3** | 44.1 kHz stereo | Detailed `caption` (genre, instruments, mood, BPM) + `lyrics` (`[instrumental]` or `[Verse]`/`[Chorus]` tags) | `steps`: `25–30` final (`12–16` drafts); `duration`: `30–60s` for fast iteration (up to `360s`) | — |
+
+> Tip: Leave `unload_after = true` so MLX releases unified Metal memory immediately after each generation before running video or other audio models.
+
 ## Requirements
 
 - Apple Silicon Mac (M1 / M2 / M3 / M4 series) with macOS Metal support
