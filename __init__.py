@@ -275,7 +275,6 @@ class MLXVoiceClone(IO.ComfyNode):
             chunks: list[np.ndarray] = []
             sample_rate = int(getattr(tts_model, "sample_rate", 24000))
             for result in results:
-                mx.eval(result.audio)
                 chunks.append(np.asarray(result.audio, dtype=np.float32))
                 sample_rate = int(result.sample_rate)
 
@@ -369,7 +368,6 @@ class MLXMusicGenerate(IO.ComfyNode):
                 steps=int(steps),
                 seed=int(seed),
             ):
-                mx.eval(result.audio)
                 chunks.append(np.asarray(result.audio, dtype=np.float32))
                 sample_rate = int(result.sample_rate)
 

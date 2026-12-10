@@ -1,7 +1,7 @@
 [project]
 name = "comfyui-mlx-audio"
 description = "Native Apple Silicon MLX voice cloning (Qwen3-TTS, VoxCPM 2, OmniVoice), MiniMax Music 3 generation, and two-track audio mixing nodes for ComfyUI."
-version = "0.1.0"
+version = "0.1.1"
 license = { file = "LICENSE" }
 dependencies = ["mlx-audio>=0.6.9", "soundfile"]
 
